@@ -27,16 +27,17 @@ type RGB = [number, number, number];
 const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const scale = (a: RGB, k: number): RGB => [Math.min(255, a[0] * k), Math.min(255, a[1] * k), Math.min(255, a[2] * k)];
 
-// Rewa's palette: paper body, ember patches, cobalt water.
+// Rewa's palette on a light page: paper body with ink outlines, ember patches, cobalt water.
 const PAL = {
-  paper: [236, 234, 226] as RGB,
+  paper: [250, 252, 255] as RGB,
+  ink: [24, 28, 38] as RGB,
   ember: [255, 91, 36] as RGB,
   emberHi: [255, 160, 110] as RGB,
-  cobalt: [78, 104, 255] as RGB,
-  water: [142, 157, 255] as RGB,
-  fin: [190, 196, 230] as RGB,
+  cobalt: [58, 84, 235] as RGB,
+  water: [62, 82, 205] as RGB,
+  fin: [122, 130, 178] as RGB,
   eye: [12, 14, 21] as RGB,
-  pellet: [255, 176, 120] as RGB,
+  pellet: [214, 104, 44] as RGB,
   shadow: [0, 0, 0] as RGB,
 };
 
@@ -475,14 +476,14 @@ export class PondRenderer {
         if (k.variety === 'asagi' && col === PAL.paper && A.s > 0.18) col = mix(PAL.paper, PAL.cobalt, 0.18 + 0.18 * Math.sin(A.s * 60 + k.id));
         const lit = col === PAL.ember ? mix(PAL.ember, PAL.emberHi, lighting * 0.8) : scale(col, 0.62 + 0.45 * lighting);
         if (edge) {
-          this.glyph[i] = line.charCodeAt(0); this.color[i] = this.pack(PAL.paper); this.alpha[i] = depthA;
-          this.tile[i] = this.pack(scale(lit, 0.5)); this.tileA[i] = depthA * 0.3;
+          this.glyph[i] = line.charCodeAt(0); this.color[i] = this.pack(PAL.ink); this.alpha[i] = depthA;
+          this.tile[i] = this.pack(scale(lit, 0.78)); this.tileA[i] = depthA * 0.5;
         } else {
           const eye = A.s > 0.095 && A.s < 0.135 && A.across > 0.7 && A.across < 0.95;
           const dorsal = !eye && A.s > 0.42 && A.s < 0.84 && Math.abs(A.v) < 0.07 * bw;
           const g = eye ? 'O' : RAMP[clamp(Math.round(lighting * (RAMP.length - 1)) + ((hash(c, r, k.id) * 3) | 0) - 1, 0, RAMP.length - 1)];
-          this.glyph[i] = (dorsal ? line : g).charCodeAt(0); this.color[i] = this.pack(eye ? PAL.eye : dorsal ? PAL.fin : lit); this.alpha[i] = depthA;
-          this.tile[i] = this.pack(eye ? PAL.paper : scale(lit, 0.55)); this.tileA[i] = depthA * (eye ? 0.95 : 0.55);
+          this.glyph[i] = (dorsal ? line : g).charCodeAt(0); this.color[i] = this.pack(eye ? PAL.eye : dorsal ? PAL.fin : scale(lit, 0.6)); this.alpha[i] = depthA;
+          this.tile[i] = this.pack(eye ? PAL.paper : scale(lit, 1.12)); this.tileA[i] = depthA * (eye ? 0.95 : 0.88);
         }
         const sc = i + sx + sy * cols;
         if (sc < this.shadow.length && c + sx < cols) this.shadow[sc] = 1;
@@ -529,7 +530,7 @@ export class PondRenderer {
   }
   private drawShadows() {
     const { shadow, glyph, dim } = this;
-    for (let i = 0; i < shadow.length; i++) if (shadow[i] && !glyph[i]) this.put(i, ':', PAL.shadow, 0.5 * dim[i]);
+    for (let i = 0; i < shadow.length; i++) if (shadow[i] && !glyph[i]) this.put(i, ':', PAL.shadow, 0.3 * dim[i]);
   }
   private drawWake() {
     const { energy, glyph, shadow } = this;

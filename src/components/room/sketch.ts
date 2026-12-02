@@ -13,9 +13,9 @@ const hash = (a: number, b: number, c = 0) => {
   return ((h ^ (h >>> 16)) >>> 0) / 0x100000000;
 };
 
-const PAPER = '#0f1222';
+const PAPER = '#f6f8fc';
 const rgba = (r: number, g: number, b: number, a: number) => `rgba(${r},${g},${b},${a})`;
-const INK = rgba(238, 230, 214, 0.92), INK2 = rgba(238, 230, 214, 0.45);
+const INK = rgba(24, 28, 38, 0.9), INK2 = rgba(24, 28, 38, 0.42);
 
 type Pt = [number, number];
 interface Op { p: Path2D; fill?: string; stroke?: string; lw?: number; round?: boolean }
@@ -79,7 +79,7 @@ class Sk {
   floorShadow(x0: number, y0: number, dx: number, dy: number, h: number) {
     const s = h * 0.3, P = (x: number, y: number) => this.P(x, y, 0), pts = [P(x0 + 2, y0 + 2), P(x0 + dx + s, y0 + 2), P(x0 + dx + s, y0 + dy + s), P(x0 + 2, y0 + dy + s)];
     const p = new Path2D(); pts.forEach((q, i) => (i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]))); p.closePath();
-    this.ops.push({ p, fill: 'rgba(0,0,0,0.3)' });
+    this.ops.push({ p, fill: 'rgba(40,28,16,0.22)' });
   }
   solid(x0: number, y0: number, z0: number, dx: number, dy: number, dz: number, c: [number, number, number], a = 0.5, shadow = true) {
     if (shadow) this.floorShadow(x0, y0, dx, dy, z0 + dz);
@@ -107,7 +107,7 @@ class Sk {
       ribs.moveTo(sx, sy); ribs.lineTo(tip[0] * 0.92 + sx * 0.08, tip[1] * 0.92 + sy * 0.08);
     }
     this.ops.push({ p: groups[0], fill: rgba(34, 88, 52, 0.95) }, { p: groups[1], fill: rgba(60, 128, 70, 0.95) }, { p: groups[2], fill: rgba(112, 170, 88, 0.95) },
-      { p: ink, stroke: rgba(238, 230, 214, 0.7), lw: this.g.lw * 0.8 }, { p: ribs, stroke: rgba(20, 50, 30, 0.7), lw: 0.7 });
+      { p: ink, stroke: rgba(40, 32, 24, 0.7), lw: this.g.lw * 0.8 }, { p: ribs, stroke: rgba(20, 50, 30, 0.7), lw: 0.7 });
   }
   plant(x: number, y: number, r: number, seed: number, z = 0, n = 8) {
     this.floorShadow(x - r * 0.5, y - r * 0.5, r, r, 30);
@@ -135,7 +135,7 @@ function buildRoom(W: number, H: number, centered = false): Room {
     const ink = (pts: Pt[], lw = geo.lw) => {
       for (const [alpha, k] of [[0.9, 1.0], [0.4, 1.7]] as [number, number][]) {
         const pa = new Path2D(); for (let i = 0; i < pts.length; i++) Sk.seg(pa, pts[i], pts[(i + 1) % pts.length], 1.2 * k);
-        ctx.strokeStyle = rgba(238, 230, 214, alpha); ctx.lineWidth = lw * (alpha > 0.5 ? 1 : 0.7); ctx.stroke(pa);
+        ctx.strokeStyle = rgba(40, 32, 24, alpha); ctx.lineWidth = lw * (alpha > 0.5 ? 1 : 0.7); ctx.stroke(pa);
       }
     };
     const floor = [P(0, 0, 0), P(WX, 0, 0), P(WX, LY, 0), P(0, LY, 0)];
@@ -145,12 +145,12 @@ function buildRoom(W: number, H: number, centered = false): Room {
       ctx.fillStyle = PAPER; ctx.fill(poly(pts)); ctx.fillStyle = wash; ctx.fill(poly(pts));
     }
     // plank seams
-    ctx.strokeStyle = rgba(238, 200, 150, 0.2); ctx.lineWidth = 0.8;
+    ctx.strokeStyle = rgba(120, 80, 40, 0.22); ctx.lineWidth = 0.8;
     for (let fx = 26; fx < WX; fx += 26) { const p = new Path2D(); Sk.seg(p, P(fx, 0, 0), P(fx, LY, 0), 0.9); ctx.stroke(p); }
     for (let fx = 0; fx < WX; fx += 26) for (let k = 0; k < 3; k++) { const fy = 40 + hash(fx, k, 3) * (LY - 80), p = new Path2D(); Sk.seg(p, P(fx, fy, 0), P(fx + 26, fy, 0), 0.5); ctx.stroke(p); }
     // brick wall: courses and staggered joints
     ctx.save(); ctx.clip(poly(wallR));
-    ctx.strokeStyle = rgba(240, 190, 160, 0.32); ctx.lineWidth = 0.8;
+    ctx.strokeStyle = rgba(150, 70, 40, 0.3); ctx.lineWidth = 0.8;
     const bh = 14, bw = 38;
     for (let r = 0, z = HW; z > 0; z -= bh, r++) {
       const p = new Path2D(); Sk.seg(p, PR(0, z), PR(WX, z), 0.8);
@@ -160,7 +160,7 @@ function buildRoom(W: number, H: number, centered = false): Room {
     }
     ctx.restore();
     // plaster: a few loose strokes
-    ctx.strokeStyle = rgba(238, 210, 170, 0.14); ctx.lineWidth = 0.8;
+    ctx.strokeStyle = rgba(120, 80, 40, 0.16); ctx.lineWidth = 0.8;
     for (let i = 0; i < 26; i++) { const a = 20 + hash(i, 1, 2) * (LY - 40), z = 20 + hash(i, 2, 2) * 230, p = new Path2D(); Sk.seg(p, PL(a, z), PL(a + 20, z + 3), 0.6); ctx.stroke(p); }
     // corner seam, skirting
     for (const [a, b] of [[PR(0, HW), PR(0, 0)], [PR(0, 0), P(WX, 0, 0)], [PR(0, 0), PL(LY, 0)]] as [Pt, Pt][]) { const p = new Path2D(); Sk.seg(p, a, b, 0.8); ctx.strokeStyle = INK2; ctx.lineWidth = geo.lw; ctx.stroke(p); }
@@ -318,7 +318,7 @@ function buildRoom(W: number, H: number, centered = false): Room {
 // ------------------------------------------------------------------ renderer
 
 function softRect(ctx: CanvasRenderingContext2D, b: Box, pad: number, alpha: number) {
-  const col = (a: number) => `rgba(6,7,11,${a})`;
+  const col = (a: number) => `rgba(244,247,251,${a})`;
   const { left: l, top: t, right: r, bottom: bt } = b;
   ctx.fillStyle = col(alpha); ctx.fillRect(l, t, r - l, bt - t);
   const edge = (x0: number, y0: number, x1: number, y1: number, gx: number, gy: number, hx: number, hy: number) => {
@@ -390,7 +390,7 @@ export class SketchRenderer {
   private ball(h: IsoHouse, g: Geo) {
     const ctx = this.ctx, b = h.ball;
     const sx = g.cx + (b.x - b.y) * g.A, sy0 = g.ty + (b.x + b.y) * g.A * 0.5, sy = sy0 - b.z * g.B, rr = Math.max(b.r * g.A * 1.2, 5);
-    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(sx, sy0, rr * 1.1, rr * 0.5, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(40,28,16,0.22)'; ctx.beginPath(); ctx.ellipse(sx, sy0, rr * 1.1, rr * 0.5, 0, 0, TAU); ctx.fill();
     ctx.fillStyle = PAPER; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, TAU); ctx.fill();
     ctx.fillStyle = 'rgba(96,120,245,0.95)'; ctx.fill();
     ctx.strokeStyle = 'rgba(200,212,255,0.9)'; ctx.lineWidth = 1;
@@ -403,7 +403,7 @@ export class SketchRenderer {
     const S = h.S, fur = '#ee7a38', furD = '#b2521f', creamC = '#f6e4cc', pink = '#f0929a', ink = 'rgba(70,30,12,0.8)';
     // shadow on the floor
     const fx = g.cx + (h.wx - h.wy) * g.A, fy = g.ty + (h.wx + h.wy) * g.A * 0.5;
-    ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.beginPath(); ctx.ellipse(fx, fy + 2, S * 2.6, S * 0.7, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(40,28,16,0.24)'; ctx.beginPath(); ctx.ellipse(fx, fy + 2, S * 2.6, S * 0.7, 0, 0, TAU); ctx.fill();
     const hidden = (p: (typeof prims)[number]) => p.part === 'eye' || p.part === 'shine' || p.part === 'nose';
     const path = (p: (typeof prims)[number]) => {
       ctx.beginPath();

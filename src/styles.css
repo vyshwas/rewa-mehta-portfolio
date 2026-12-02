@@ -7,7 +7,7 @@
 
 html {
   background: var(--stage);
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
 }
 html[data-motion='on'] { scroll-behavior: auto; }
@@ -177,7 +177,7 @@ em { font-style: italic; }
   background: url('/assets/grain.svg') repeat;
   background-size: 220px;
   opacity: 0.5;
-  mix-blend-mode: overlay;
+  mix-blend-mode: multiply;
 }
 html[data-motion='on'] .grain { animation: grain 0.9s steps(5) infinite; }
 @keyframes grain {
@@ -492,7 +492,7 @@ html[data-motion='on'] .status-pulse { animation: pulse 2.6s ease-in-out infinit
 .inquiry-grid > :nth-child(2) { margin-top: clamp(0px, 24vh, 260px); }
 .inquiry-card:hover, .inquiry-card:focus-within { transform: translateY(-6px); border-color: var(--line-strong); }
 .inquiry-art { position: absolute; inset: -9% 0; }
-.inquiry-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; filter: grayscale(1) contrast(1.1) brightness(0.72); transition: filter 1s var(--ease), transform 1.2s var(--ease); }
+.inquiry-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; filter: grayscale(1) contrast(1.05) brightness(0.95); transition: filter 1s var(--ease), transform 1.2s var(--ease); }
 .inquiry-card:hover .inquiry-art img, .inquiry-card:focus-within .inquiry-art img { filter: none; transform: scale(1.04); }
 .inquiry-card::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 38%, var(--scrim) 100%); pointer-events: none; }
 .inquiry-meta, .inquiry-copy { grid-area: 1 / 1; z-index: 2; }
@@ -806,7 +806,7 @@ html[data-motion='on'] .case-dialog[open] { animation: dialog-in 0.8s var(--ease
 @keyframes pond-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 .pond-copy { text-transform: none; letter-spacing: 0; max-width: 54rem; font-size: 15px; line-height: max(22px, 3vh); color: var(--fg); animation: pond-rise 0.5s 0.2s both ease-out; }
 .pond-copy h1 { font: inherit; font-weight: 500; }
-.pond-copy a { color: inherit; text-decoration: underline; text-decoration-color: rgb(242 241 236 / 35%); text-underline-offset: 5px; transition: text-decoration-color 0.15s, opacity 0.15s; }
+.pond-copy a { color: inherit; text-decoration: underline; text-decoration-color: rgb(16 20 27 / 35%); text-underline-offset: 5px; transition: text-decoration-color 0.15s, opacity 0.15s; }
 .pond-copy a:hover, .pond-copy a:focus-visible { text-decoration-color: var(--fg); }
 .pond-links { margin-top: 1.5vh; color: var(--fg-3); }
 .pond-links a { display: inline-flex; align-items: center; gap: 4px; }
@@ -853,11 +853,11 @@ html[data-motion='on'] .case-dialog[open] { animation: dialog-in 0.8s var(--ease
   --radius-lg: 6px;
 }
 
-/* The blue light is retired; the page is pond-black and the glyph water (PondWater) lives on it. */
+/* The blue light is retired; the page is cool white and the glyph water (PondWater) lives on it. */
 .light { display: none !important; }
 .pond-water { position: fixed; inset: 0; z-index: var(--z-light); pointer-events: none; }
 html[data-motion='off'] .pond-water { display: none; }
-.grain { opacity: 0.35; }
+.grain { opacity: 0.18; }
 
 /* No italics: the serif accents become ember words. */
 em, .case-deck, .team-note, .section-num, .choice-art span:last-child { font-style: normal; }
@@ -932,3 +932,7 @@ html[data-motion='off'] .wk-media img { transition: none; }
 .room-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .room-caption { position: absolute; left: 0; bottom: 0; margin: 0; font-size: 12px; letter-spacing: 0.04em; text-transform: lowercase; color: var(--fg-3); pointer-events: none; }
 @media (max-width: 700px) { .room-stage { height: clamp(260px, 44svh, 380px); } }
+
+/* Beach hero: keep the copy narrow so the right of the scene is free for the sand and the crabs. */
+.beach-hero .pond-copy { max-width: 34rem; }
+@media (max-width: 1023px) { .beach-hero .pond-copy { max-width: none; } }
