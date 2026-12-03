@@ -665,7 +665,7 @@ html[data-motion='on'] .case-dialog[open] { animation: dialog-in 0.8s var(--ease
    ========================================================================== */
 .case-meta {
   display: grid;
-  grid-template-columns: 2fr 1fr 0.6fr;
+  grid-template-columns: 1.4fr 1.6fr 1fr 0.8fr;
   gap: clamp(20px, 3vw, 48px);
   margin: clamp(40px, 7vh, 72px) 0 0;
   padding-top: 20px;
@@ -677,12 +677,25 @@ html[data-motion='on'] .case-dialog[open] { animation: dialog-in 0.8s var(--ease
 
 .case-audience {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 5vw, 80px);
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 64px);
   margin-top: clamp(64px, 11vh, 112px);
 }
 .case-audience h3 { color: var(--accent); }
-.case-audience p { margin-top: 14px; font-family: var(--display); font-size: var(--fs-subtitle); line-height: 1.35; letter-spacing: -0.015em; color: var(--fg); }
+.case-audience p { margin-top: 14px; font-family: var(--display); font-size: var(--fs-subtitle); line-height: 1.4; letter-spacing: -0.015em; color: var(--fg); }
+
+/* Key decisions: the choice in display type, the reason under it. */
+.case-decisions { margin: clamp(72px, 12vh, 120px) 0; }
+.case-decisions h3 { color: var(--accent); }
+.case-decisions ol { list-style: none; padding: 0; margin-top: 18px; counter-reset: decision; }
+.case-decisions li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(12px, 3vw, 48px); padding: 22px 0; border-top: 1px solid var(--line); }
+.case-decisions strong { font-family: var(--display); font-size: var(--fs-subtitle); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; color: var(--fg); }
+.case-decisions p { font-size: var(--fs-note); line-height: 1.55; color: var(--fg-2); }
+
+.case-next { margin-top: clamp(96px, 16vh, 160px); }
+.case-next h3 { color: var(--accent); }
+.case-next ul { list-style: none; padding: 0; margin-top: 18px; }
+.case-next li { padding: 16px 0; border-top: 1px solid var(--line); font-size: var(--fs-note); line-height: 1.55; color: var(--fg-2); }
 
 .case-facts { margin-bottom: clamp(72px, 12vh, 120px); }
 .case-facts h3 { color: var(--accent); }
@@ -786,7 +799,7 @@ html[data-motion='on'] .case-dialog[open] { animation: dialog-in 0.8s var(--ease
 
   .footer-wordmark { font-size: 15vw; }
   .footer-meta { flex-direction: column; }
-  .case-copy, .case-audience { grid-template-columns: 1fr; }
+  .case-copy, .case-audience, .case-decisions li { grid-template-columns: 1fr; }
   .case-meta { grid-template-columns: 1fr 1fr; }
   .case-meta > :first-child { grid-column: 1 / -1; }
   .feature-stage { margin-top: 64px; }
@@ -915,6 +928,7 @@ html[data-motion='off'] .logo-cursor { animation: none; }
 .wk-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-top: 18px; }
 .wk-title { font-family: var(--display); font-size: clamp(19px, 2vw, 30px); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; transition: color 0.25s var(--ease); }
 .wk-tag { flex-shrink: 0; font-size: 12px; letter-spacing: 0.04em; text-transform: lowercase; color: var(--fg-3); }
+.wk-hook { display: block; max-width: 56ch; margin-top: 8px; font-size: var(--fs-note); line-height: 1.5; color: var(--fg-2); }
 .wk-card:hover .wk-title, .wk-card:focus-visible .wk-title { color: var(--ember-soft); }
 .wk-card:hover .wk-media img { transform: scale(1.02); }
 .wk-card:focus-visible { outline: 2px solid var(--ember-soft); outline-offset: 6px; }

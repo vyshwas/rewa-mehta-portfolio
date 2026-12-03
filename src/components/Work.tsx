@@ -27,8 +27,9 @@ export default function Work({ open }: { open: (project: Project) => void }) {
               </span>
               <span className="wk-meta">
                 <span className="wk-title">{project.title}</span>
-                <span className="wk-tag mono">{project.year} · {project.category.split(' / ')[0]}</span>
+                <span className="wk-tag mono">{project.year} · {project.team.toLowerCase().startsWith('team') ? project.team.split(' (')[0] : 'solo'} · {project.category.split(' / ')[0]}</span>
               </span>
+              <span className="wk-hook">{project.hook}</span>
             </button>
           </li>
         ))}

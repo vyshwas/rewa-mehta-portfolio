@@ -125,40 +125,51 @@ export default function CaseStudy({ project, close }: { project: Project; close:
         <p className="case-deck">{project.intro}</p>
 
         <dl className="case-meta">
-          <div><dt className="mono">Team</dt><dd>{project.team}{isTeam && <span className="team-note"> · ask me what I led</span>}</dd></div>
+          <div>
+            <dt className="mono">My role</dt>
+            <dd>{project.role ?? <>Shared across the team<span className="team-note"> · ask me what I led</span></>}</dd>
+          </div>
+          <div><dt className="mono">Team</dt><dd>{project.team}</dd></div>
           <div><dt className="mono">Tools</dt><dd>{project.tools.join(', ')}</dd></div>
-          <div><dt className="mono">Year</dt><dd>{project.year}</dd></div>
+          <div><dt className="mono">When</dt><dd>{project.duration ? project.duration + ', ' : ''}{project.year}</dd></div>
         </dl>
 
         <div className="case-art-stage">
           <ProjectImage project={project} className="case-image" />
         </div>
 
-        <div className="case-audience">
+        <div className="case-audience" aria-label="The project in short">
           <div>
-            <h3 className="mono">For hiring teams</h3>
-            <p>{project.forHiring}</p>
-          </div>
-          <div>
-            <h3 className="mono">For founders</h3>
-            <p>{project.forFounders}</p>
-          </div>
-        </div>
-
-        <div className="case-copy">
-          <div>
-            <h3>The problem</h3>
+            <h3 className="mono">The problem</h3>
             <p>{project.challenge}</p>
           </div>
           <div>
-            <h3>The response</h3>
+            <h3 className="mono">What {isTeam ? 'we' : 'I'} designed</h3>
             <p>{project.response}</p>
+          </div>
+          <div>
+            <h3 className="mono">Why it matters</h3>
+            <p>{project.why}</p>
           </div>
         </div>
 
+        {project.decisions.length > 0 && (
+          <div className="case-decisions">
+            <h3 className="mono">Key decisions</h3>
+            <ol>
+              {project.decisions.map(decision => (
+                <li key={decision.choice}>
+                  <strong>{decision.choice}</strong>
+                  <p>{decision.because}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
         {project.facts.length > 0 && (
           <div className="case-facts">
-            <h3 className="mono">From the case study</h3>
+            <h3 className="mono">The evidence</h3>
             <ul>
               {project.facts.map(fact => <li key={fact}>{fact}</li>)}
             </ul>
@@ -184,6 +195,15 @@ export default function CaseStudy({ project, close }: { project: Project; close:
                 ))}
               </article>
             ))}
+          </div>
+        )}
+
+        {project.next.length > 0 && (
+          <div className="case-next">
+            <h3 className="mono">What I'd test next</h3>
+            <ul>
+              {project.next.map(item => <li key={item}>{item}</li>)}
+            </ul>
           </div>
         )}
 

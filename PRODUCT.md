@@ -34,4 +34,6 @@ The portfolio showcases 8 verified projects directly documented on Behance (http
 - No outcome claims (retention, speed, "eliminates") — none of these projects measured outcomes. Describe what was designed and why.
 - Titles stay short (Manjha AI, Leaflet, Survival of the Fittest, Redesigning Care); the longer description lives in the intro line.
 - Academic assignments are attributed to NIFT New Delhi where verified.
+- Case studies are written for a recruiter or founder skimming (2026-12-04): a one-line hook on each Work card, then My role, then three short blocks (The problem / What I designed / Why it matters), Key decisions (choice + reason), The evidence, and What I'd test next. The "because" lines in Key decisions are reasoning read from the Behance work, not quotes from Rewa; she should confirm or correct them.
+- The "8.25 second attention span" stat was dropped from Leaflet: it's a widely debunked figure.
 - Platform positioning statement: "Research-led product designer for healthcare and AI-assisted products. I turn complex, high-stakes workflows into interfaces people trust."
