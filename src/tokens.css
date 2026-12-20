@@ -1,29 +1,28 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Palette: light. Cool white stage, ink text, ember as the one accent. "--paper" is the ink colour:
-     it is the foreground and the fill of solid buttons, with "--on-light" (the page colour) on top of it. */
-  --stage: #f4f7fb;
-  --stage-1: #e9eef5;
-  --stage-2: #dde4ee;
-  --paper: #10141b;
+  /* Palette: aperture. A dark stage lit by one cobalt light source; ember survives only in the hand-drawn marks. */
+  --stage: #06070b;
+  --stage-1: #0c0e15;
+  --stage-2: #141722;
+  --paper: #f2f1ec;
   --cobalt: #3553ff;
   --cobalt-deep: #2238d6;
-  --cobalt-soft: #2f45d6;
+  --cobalt-soft: #8e9dff;
   --ember: #ff5b24;
-  --ember-soft: #c2410c;
+  --ember-soft: #ff9b72;
 
   --fg: var(--paper);
-  --fg-2: rgb(16 20 27 / 76%);
-  --fg-3: rgb(16 20 27 / 62%);
-  --line: rgb(16 20 27 / 10%);
-  --line-strong: rgb(16 20 27 / 24%);
-  --glass: rgb(244 247 251 / 78%);
-  --scrim: rgb(244 247 251 / 82%);
-  --backdrop: rgb(244 247 251 / 78%);
+  --fg-2: rgb(242 241 236 / 76%);
+  --fg-3: rgb(242 241 236 / 58%);
+  --line: rgb(242 241 236 / 9%);
+  --line-strong: rgb(242 241 236 / 20%);
+  --glass: rgb(12 14 21 / 72%);
+  --scrim: rgb(6 7 11 / 78%);
+  --backdrop: rgb(6 7 11 / 70%);
   --accent: var(--cobalt-soft);
-  --ember-halo: rgb(255 91 36 / 20%);
-  --fallback-ring: rgb(53 83 255 / 22%);
+  --ember-halo: rgb(255 91 36 / 18%);
+  --fallback-ring: rgb(53 83 255 / 42%);
   --on-light: var(--stage);
 
   /* Type */

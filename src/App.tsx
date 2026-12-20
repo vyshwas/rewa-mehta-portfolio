@@ -1,15 +1,15 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { ArrowUpRight, ArrowUp, Copy, Check } from '@phosphor-icons/react';
+import { ArrowUpRight, ArrowUp, Copy, Check, DownloadSimple } from '@phosphor-icons/react';
 import { MotionProvider, ScrollChoreography, useMotion } from './motion';
 import Atmosphere from './components/Atmosphere';
 import PondWater from './components/PondWater';
-import Hero from './components/BeachHero';
+import Hero from './components/PondHero';
 import CatRoom from './components/CatRoom';
 import Manifesto from './components/Manifesto';
 import Work from './components/Work';
 import WorkingWithMe from './components/WorkingWithMe';
 import { Opener, Rise, SplitTitle } from './components/Field';
-import { email, type Project } from './data';
+import { asset, email, type Project } from './data';
 import { FlexWord, usePointerFx } from './fx';
 import CaseStudyBoundary from './components/CaseStudyBoundary';
 const CaseStudy = lazy(() => import('./components/CaseStudy'));
@@ -35,8 +35,8 @@ function SiteNav() {
 }
 
 const trajectory = [
-  ['Akoode Technologies', 'UI/UX design intern', 'Industry'],
-  ['Chitrankitt Ventures', 'UI/UX designer', 'Industry'],
+  ['Akoode Technologies', 'UI/UX designer', 'Industry'],
+  ['Chitrankitt Ventures', 'UI/UX design research intern', 'Industry'],
   ['NIFT New Delhi', 'M.Des, UI/UX', 'Education'],
   ['IGU Rewari', 'B.Sc, Science', 'Education'],
 ];
@@ -60,8 +60,8 @@ function About() {
           </li>
         ))}
       </ul>
-      <a className="btn btn-ghost about-cta" href={'mailto:' + email + '?subject=Resume%20request%20-%20Rewa%20Mehta'}>
-        Request résumé <ArrowUpRight size={15} />
+      <a className="btn btn-ghost about-cta" href={asset('Rewa_Mehta_Resume.pdf')} download>
+        Download résumé <DownloadSimple size={15} />
       </a>
     </section>
   );

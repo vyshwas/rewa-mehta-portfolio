@@ -40,13 +40,12 @@ function playIntro() {
     .from('.site-nav', { opacity: 0, y: -14, duration: 1.2 }, 1.5);
 }
 
-function scenes(wide: boolean) {
+function scenes() {
   // The short version: the manifesto lights up word by word; each hand-drawn mark is drawn as its word arrives.
   const words = gsap.utils.toArray<HTMLElement>('.mf-word');
   const statement = gsap.timeline({
-    scrollTrigger: wide
-      ? { trigger: '.manifesto', start: 'top top', end: '+=150%', pin: true, scrub: 0.6 }
-      : { trigger: '.manifesto-text', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 },
+    // Not pinned: the words light as the statement scrolls past, so the work is never held back.
+    scrollTrigger: { trigger: '.manifesto-text', start: 'top 85%', end: 'center 50%', scrub: 0.6 },
   }).fromTo(words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', duration: 0.1 }, 0);
   words.forEach((word, index) => {
     const path = word.querySelector('.scribble path');
@@ -73,7 +72,7 @@ export function ScrollChoreography({ children }: { children: ReactNode }) {
     mm.add({ wide: '(min-width: 901px)', narrow: '(max-width: 900px)' }, context => {
       const { wide } = context.conditions as { wide: boolean };
       playIntro();
-      scenes(wide);
+      scenes();
 
       // Headings rise out of their masks; split rules draw outward from the middle.
       gsap.utils.toArray<HTMLElement>('[data-rise]').forEach(heading => {

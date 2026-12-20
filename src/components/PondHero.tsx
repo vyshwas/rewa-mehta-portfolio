@@ -136,7 +136,7 @@ export default function PondHero() {
         <div className="pond-copy mono" data-koi-avoid>
           <h1 id="hero-title">Hi, I&rsquo;m Rewa Mehta.</h1>
           <p>Research-led product designer for healthcare and AI-assisted products. I turn complex, high-stakes workflows into interfaces people trust.</p>
-          <p>UI/UX design at <a href="#about">Akoode Technologies</a> (intern) and <a href="#about">Chitrankitt Ventures</a>. M.Des, UI/UX, <a href="#about">NIFT New Delhi</a>.</p>
+          <p>UI/UX designer at <a href="#about">Akoode Technologies</a>, previously at <a href="#about">Chitrankitt Ventures</a>. M.Des, UI/UX, <a href="#about">NIFT New Delhi</a>.</p>
           <p>Open to Q1/Q2 roles.</p>
           <p className="pond-links">
             <a href="#work">work <ArrowDown size={12} aria-hidden="true" /></a>
