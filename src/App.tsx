@@ -46,9 +46,9 @@ function About() {
     <section className="section about" id="about" data-light="low" data-chapter="03" data-chapter-name="About" aria-labelledby="about-title">
       <Opener num="03" id="about-title" note="New Delhi, India">About</Opener>
       <div className="field-row about-copy">
-        <p className="headline about-lead" data-reveal>From the laboratory to <em>interface architecture.</em></p>
+        <p className="headline about-lead" data-reveal>Research first, then <em>screens.</em></p>
         <p className="body about-body" data-reveal>
-          A science degree taught me to observe without preconceptions and respect evidence. I bring that rigor to research, information architecture and interaction design.
+          At Akoode I design a CRM for property dealers and an AI-guided app for postpartum pelvic floor rehab. Away from product screens, I illustrate, sketch and take photographs.
         </p>
       </div>
       <ul className="trajectory" aria-label="Trajectory">
