@@ -10,7 +10,7 @@ const LIGHT = /* glsl */`
 // lamps by room, sky and sun by the hour.
 export const STATIC_VERT = /* glsl */`
   attribute vec3 albedo; attribute vec3 meta; attribute vec3 lamp; attribute vec2 air;
-  uniform float uTime, uPx; varying vec3 vCol; varying float vFar;
+  uniform float uTime; varying vec3 vCol; varying float vFar;
   ${LIGHT}
   void main() {
     vec3 p = position; float s = meta.z;
@@ -19,11 +19,11 @@ export const STATIC_VERT = /* glsl */`
     vec3 l = pow(lamp, vec3(2.2)) * 6.0 * L; vec2 q = pow(air, vec2(2.2)) * vec2(1.0, 1.6);
     vCol = a * (l + q.x * uAir + q.y * uSun) + a * meta.y * 6.0 * mix(L, 1.0, 0.12);
     vFar = smoothstep(-5.5, -17.0, p.z) * 0.62;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); gl_PointSize = uPx;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
   }`;
 export const STATIC_FRAG = /* glsl */`
-  varying vec3 vCol; varying float vFar; uniform float uDim; ${LIGHT}
-  void main() { gl_FragColor = vec4(srgb(tone(mix(vCol * uGain, uSky * 0.95, vFar) * uDim)), 1.0); }`;
+  varying vec3 vCol; varying float vFar; ${LIGHT}
+  void main() { gl_FragColor = vec4(srgb(tone(mix(vCol * uGain, uSky * 0.95, vFar))), 1.0); }`;
 
 export const DECAL_VERT = /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 export const DECAL_FRAG = /* glsl */`

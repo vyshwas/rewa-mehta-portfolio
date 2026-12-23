@@ -2,19 +2,20 @@
 name: Rewa Mehta · Someone is still up
 description: One Delhi street at night, built in code. Six lit rooms are six projects. Scrolling walks the street until morning.
 colors:
-  night: "#0b2430"
-  night-2: "#12323f"
-  night-3: "#1c4352"
-  day: "#dbe8e5"
-  day-2: "#c8dad7"
-  ink: "#0a1f29"
-  ink-2: "#2c4650"
-  moon: "#eef5f4"
-  moon-2: "#b4c9ce"
-  lamp: "#ffbe4d"
-  lamp-2: "#ffd07d"
-  alarm: "#ff6a55"
-  calm: "#7fc9a4"
+  night: "#0c2a1d"
+  night-2: "#143a29"
+  night-3: "#205039"
+  day: "#fbdde6"
+  day-2: "#f2c5d2"
+  ink: "#0c2a1d"
+  ink-2: "#35564a"
+  moon: "#f3f8ee"
+  moon-2: "#b7cfc0"
+  lamp: "#ff9dc0"
+  lamp-2: "#ffbdd5"
+  alarm: "#ff7357"
+  warn: "#ffbe4d"
+  calm: "#9fd8a0"
 typography:
   giant: { fontFamily: "'Anek Latin Variable', sans-serif", fontSize: "clamp(60px, 12.1vw, 236px)", fontWeight: 700 }
   contact: { fontSize: "clamp(52px, 11.3vw, 220px)", fontWeight: 700 }
@@ -50,7 +51,8 @@ Rewa designs for people who are tired, worried or in a hurry. So the site is one
 
 ## Rules
 - **The street is the only big gesture.** Type, buttons and layout stay plain so it can carry the page.
-- **Lamp yellow means "act here" or "someone is here".** Main button, current stop, time. Nothing else.
+- **Bottle-green night, pink morning.** Pink (`--lamp`) means "act here": main button, current stop, time. Yellow belongs to real light: windows, and the lights and warnings inside demos (`--warn`).
+- The sky has its own five colours in `engine.ts` (`SKY`). Change them together with the tokens in `site.css`.
 - **The headline stands behind the rooftops.** It is real text under a transparent canvas. Keep it readable: roofs may touch the letters, never hide them.
 - **Text left, room right** on wide screens; room above, text below on phones.
 - **Every project opens with something to do**, then the written case study. Demos use sample data and say so.

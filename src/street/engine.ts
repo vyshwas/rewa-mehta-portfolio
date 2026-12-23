@@ -6,7 +6,7 @@ import type { Loaded } from './worker';
 
 const lin = (hex: number) => new THREE.Color(hex); // three converts sRGB hex to linear
 // Sky, night to morning. The same colour is handed to the page as --sky, so canvas and page never part.
-const SKY: [number, THREE.Color][] = [[0, lin(0x0b2430)], [0.12, lin(0x0d2a38)], [0.34, lin(0x24505f)], [0.62, lin(0x7fa7ab)], [1, lin(0xbfd8d6)]];
+const SKY: [number, THREE.Color][] = [[0, lin(0x0c2a1d)], [0.12, lin(0x113324)], [0.34, lin(0x2f4c3c)], [0.62, lin(0xd9a3b0)], [1, lin(0xf7c6d4)]];
 const ramp = (r: [number, THREE.Color][], t: number, out: THREE.Color) => { let i = 0; while (i < r.length - 2 && t > r[i + 1][0]) i++; return out.copy(r[i][1]).lerp(r[i + 1][1], clamp((t - r[i][0]) / (r[i + 1][0] - r[i][0]))); };
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -17,8 +17,6 @@ export type StreetApi = {
   walk(p: number): void;
   /** Brighten one room, or none. */
   light(room: number | null): void;
-  /** Show the baked light samples as points. */
-  samples(on: boolean): void;
   pause(on: boolean): void;
   reduce(on: boolean): void;
   /** Where a point of the street is on screen, in CSS pixels. */
@@ -35,13 +33,12 @@ export function startStreet(canvas: HTMLCanvasElement, { base, reduced, onReady,
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(20, 1, 1, 260);
   const u = {
     uSky: { value: new THREE.Color() }, uAir: { value: new THREE.Color() }, uSun: { value: new THREE.Color() },
-    uLevel: { value: new Array(ROOMS).fill(0) as number[] }, uGain: { value: 1 }, uTime: { value: 0 }, uPx: { value: 1.6 },
+    uLevel: { value: new Array(ROOMS).fill(0) as number[] }, uGain: { value: 1 }, uTime: { value: 0 }, 
   };
   const live: { cv: HTMLCanvasElement; tex: THREE.CanvasTexture; kind: number }[] = [], fans: THREE.Object3D[] = [];
-  let ready = false, dead = false, paused = false, showSamples = false, goal = 0, pos = 0, hover: number | null = null;
-  let hold = 0; // 1 keeps it night while the light samples are shown
+  let ready = false, dead = false, paused = false, goal = 0, pos = 0, hover: number | null = null;
   let W = 1, H = 1, born = 0, last = 0, slow = 0, lastVitals = 0, sent = '';
-  let street: THREE.Mesh | null = null, points: THREE.Points | null = null, auto: THREE.Group | null = null, birds: THREE.InstancedMesh | null = null;
+  let street: THREE.Mesh | null = null, auto: THREE.Group | null = null, birds: THREE.InstancedMesh | null = null;
   const autoLamp = { value: new THREE.Color() }, pointer = { x: 0, y: 0, sx: 0, sy: 0 };
 
   const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
@@ -55,9 +52,7 @@ export function startStreet(canvas: HTMLCanvasElement, { base, reduced, onReady,
     const g = new THREE.BufferGeometry(), bytes = (n: string, a: Uint8Array, k: number) => g.setAttribute(n, new THREE.BufferAttribute(a, k, true));
     g.setAttribute('position', new THREE.BufferAttribute(d.position, 3)); bytes('albedo', d.albedo, 3); bytes('meta', d.meta, 3); bytes('lamp', d.lamp, 3); bytes('air', d.air, 2);
     g.setIndex(new THREE.BufferAttribute(d.index, 1));
-    const mat = (dim: number) => new THREE.ShaderMaterial({ uniforms: { ...u, uDim: { value: dim } }, vertexShader: STATIC_VERT, fragmentShader: STATIC_FRAG, side: THREE.DoubleSide });
-    street = new THREE.Mesh(g, mat(1)); street.frustumCulled = false; scene.add(street);
-    points = new THREE.Points(g, mat(1.5)); points.frustumCulled = false; points.visible = false; scene.add(points);
+    street = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...u }, vertexShader: STATIC_VERT, fragmentShader: STATIC_FRAG, side: THREE.DoubleSide })); street.frustumCulled = false; scene.add(street);
     d.decals.forEach((k, i) => {
       const l = d.decalLight.subarray(i * 5, i * 5 + 5);
       if (k.id === 'fan') { fans.push(makeFan(k.o, k.room)); return; }
@@ -73,7 +68,7 @@ export function startStreet(canvas: HTMLCanvasElement, { base, reduced, onReady,
       })));
       if (k.id.startsWith('vitals')) live.push({ cv, tex, kind: Number(k.id.slice(6)) });
     });
-    puff(-3.88, 1.3, -0.4, 0.5, 0.9, 0.5, 0xfff1dc, 3); puff(19.4, 15.5, -15, 7, 13, 0.4, 0x8ba0a4, 8); puff(21.6, 13.6, -15, 6, 11, 0.36, 0x8ba0a4, 21);
+    puff(-3.88, 1.3, -0.4, 0.5, 0.9, 0.5, 0xfff1dc, 3); puff(19.4, 15.5, -15, 7, 13, 0.4, 0x93a89c, 8); puff(21.6, 13.6, -15, 6, 11, 0.36, 0x93a89c, 21);
     auto = makeAuto(); scene.add(auto); birds = makeBirds(); scene.add(birds);
     resize(); gl.compile(scene, camera); ready = true; born = performance.now(); onReady();
   };
@@ -112,7 +107,7 @@ export function startStreet(canvas: HTMLCanvasElement, { base, reduced, onReady,
   }
   function makeBirds() {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.12, -0.42, 0.16, 0, 0, 0, -0.1, 0, 0, 0.12, 0, 0, -0.1, 0.42, 0.16, 0], 3));
-    const m = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0x1f333b, side: THREE.DoubleSide }), 14); m.frustumCulled = false; m.visible = false; return m;
+    const m = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0x1c3d2e, side: THREE.DoubleSide }), 14); m.frustumCulled = false; m.visible = false; return m;
   }
 
   // --- camera
@@ -144,8 +139,7 @@ export function startStreet(canvas: HTMLCanvasElement, { base, reduced, onReady,
     const k = reduced ? 1 : 1 - Math.exp(-dt * 7), follow = reduced ? 0 : k * 0.5;
     pos += (goal - pos) * k; pointer.sx += (pointer.x - pointer.sx) * follow; pointer.sy += (pointer.y - pointer.sy) * follow;
     place();
-    hold += ((showSamples ? 1 : 0) - hold) * (reduced ? 1 : 1 - Math.exp(-dt * 4));
-    const D = cur.dawn * (1 - hold), near = shots[Math.round(pos)], T = u.uTime.value, age = (now - born) / 1000, lampDay = mix(1, 0.22, clamp((D - 0.45) / 0.5));
+    const D = cur.dawn, near = shots[Math.round(pos)], T = u.uTime.value, age = (now - born) / 1000, lampDay = mix(1, 0.22, clamp((D - 0.45) / 0.5));
     ramp(SKY, D, u.uSky.value); u.uAir.value.copy(u.uSky.value).multiplyScalar(mix(4.2, 0.95, clamp(D * 1.6))); u.uSun.value.setRGB(1.5, 1.12, 0.78).multiplyScalar(Math.pow(clamp((D - 0.3) / 0.7), 1.3) * 1.25);
     for (let r = 0; r < ROOMS; r++) {
       const wake = reduced ? 1 : clamp((age - 0.25 - WAKE[r]) / 0.25), focus = near.room < 0 ? 1 : near.room === r ? 1.12 : r === 0 ? 0.5 : 0.3;
@@ -164,7 +158,6 @@ export function startStreet(canvas: HTMLCanvasElement, { base, reduced, onReady,
       birds.visible = D > 0.5 && !reduced;
       if (birds.visible) { for (let i = 0; i < 14; i++) { const a = T * 0.16 + i * 0.09 + Math.sin(i * 7) * 0.08; m4.compose(v3.set(Math.cos(a) * (13 + i % 4), 18 + Math.sin(i * 3.1) * 1.4 + Math.sin(T + i) * 0.3, -9 + Math.sin(a) * 6), qt.setFromEuler(eu.set(0, -a, 0)), sc.set(1, Math.sin(T * 9 + i * 2) * 2.2, 1)); birds.setMatrixAt(i, m4); } birds.instanceMatrix.needsUpdate = true; }
     }
-    if (street && points) { points.visible = hold > 0.02; (street.material as THREE.ShaderMaterial).uniforms.uDim.value = mix(1, 0.04, hold); u.uPx.value = Math.max(1, dpr * 62 / cur.d); }
     gl.render(scene, camera);
     const css = '#' + u.uSky.value.getHexString();
     if (css !== sent) { sent = css; const root = document.documentElement; root.style.setProperty('--sky', css); root.dataset.hour = D > 0.5 ? 'morning' : 'night'; }
@@ -179,7 +172,7 @@ export function startStreet(canvas: HTMLCanvasElement, { base, reduced, onReady,
   const v = new THREE.Vector3();
   return {
     walk: p => { goal = clamp(p, 0, shots.length - 1); if (!ready) pos = goal; },
-    light: r => { hover = r; }, samples: on => { showSamples = on; }, pause: on => { paused = on; }, reduce: on => { reduced = on; },
+    light: r => { hover = r; }, pause: on => { paused = on; }, reduce: on => { reduced = on; },
     locate: p => { v.set(...p).project(camera); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; },
     dispose: () => {
       dead = true; cancelAnimationFrame(raf); worker.terminate(); removeEventListener('resize', resize); removeEventListener('pointermove', move);

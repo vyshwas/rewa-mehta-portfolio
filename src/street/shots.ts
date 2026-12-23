@@ -12,6 +12,5 @@ export const shots: Shot[] = [
   { id: 'upsc', at: [11.75, -1.75, -2.2], w: 9.9, h: 3.9, az: 0.14, el: 0.13, room: ROOM.upsc, dawn: 0.12, layout: 'side' },
   { id: 'greenwashed', at: [1.75, 1.35, 2.6], w: 6.4, h: 3.6, az: 0.42, el: 0.17, room: ROOM.greenwashed, dawn: 0.34, layout: 'side' },
   { id: 'rest', at: [-0.6, 11.8, -1], w: 15, h: 9, az: -0.3, el: 0.12, room: -1, dawn: 0.62, layout: 'side' },
-  { id: 'made', at: [-1, 5.2, -1], w: 31, h: 19, az: -0.36, el: 0.2, room: -1, dawn: 0.84, layout: 'side' },
   { id: 'contact', at: [-0.4, 4.6, -1], w: 37, h: 17.5, az: 0.12, el: 0.13, room: -1, dawn: 1, layout: 'wide' },
 ];

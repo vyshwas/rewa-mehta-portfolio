@@ -127,7 +127,7 @@ function Upsc() {
   const [stage, setStage] = useState(0), ref = useRef<HTMLCanvasElement>(null), level = useRef<number[]>([]);
   useEffect(() => {
     const cv = ref.current, c = cv?.getContext('2d'); if (!cv || !c) return;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, style = getComputedStyle(cv), on = style.getPropertyValue('--lamp'), off = style.getPropertyValue('--off');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, style = getComputedStyle(cv), on = style.getPropertyValue('--warn'), off = style.getPropertyValue('--off');
     // A fixed shuffle, so the same dots survive every time.
     const order = Array.from({ length: 1200 }, (_, i) => (i * 743 + 311) % 1200);
     if (!level.current.length) level.current = order.map(() => 1);

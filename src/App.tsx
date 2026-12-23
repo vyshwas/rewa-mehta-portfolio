@@ -5,7 +5,6 @@ import CaseStudyBoundary from './components/CaseStudyBoundary';
 import { asset, email, featuredProject, playgroundProjects, projects, type Project } from './data';
 import { ROOM } from './street/build';
 import type { StreetApi } from './street/engine';
-import stats from './street/stats.json';
 
 const Case = lazy(() => import('./components/Case'));
 const all: Project[] = [featuredProject, ...projects, ...playgroundProjects];
@@ -35,7 +34,7 @@ const still = () => { try { return localStorage.getItem('motion') === 'off'; } c
 export default function App() {
   const api = useRef<StreetApi | null>(null), spots = useRef<(HTMLButtonElement | null)[]>([]), rail = useRef<HTMLElement>(null), spotList = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(readHash), [reduced, setReduced] = useState(() => still() || matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [points, setPoints] = useState(false), [copied, setCopied] = useState<'idle' | 'yes' | 'no'>('idle');
+  const [copied, setCopied] = useState<'idle' | 'yes' | 'no'>('idle');
   const pushed = useRef(false);
 
   // Case studies have their own address, so one can be sent to someone. Back closes it.
@@ -51,10 +50,6 @@ export default function App() {
     const now = Math.round(at); if (now !== lit.current && rail.current) { lit.current = now; rail.current.dataset.show = String(now >= 1 && now <= walk.length); [...rail.current.querySelectorAll('a')].forEach((a, i) => { if (i === now - 1) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
   }, []);
 
-  useEffect(() => { api.current?.samples(points); }, [points]);
-  // Leaving the section puts the walls back.
-  const made = useRef<HTMLElement>(null);
-  useEffect(() => { const el = made.current; if (!el || !points) return; const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) setPoints(false); }, { rootMargin: '-15% 0px' }); io.observe(el); return () => io.disconnect(); }, [points]);
   useEffect(() => { if (copied === 'idle') return; const t = setTimeout(() => setCopied('idle'), 4000); return () => clearTimeout(t); }, [copied]);
   const toggleMotion = () => { const next = !reduced; setReduced(next); try { localStorage.setItem('motion', next ? 'off' : 'on'); } catch { /* private window: the choice lasts for this visit */ } };
 
@@ -143,21 +138,6 @@ export default function App() {
               </button></li>
             ))}
           </ul>
-        </section>
-
-        <section className="window made" id="made" ref={made} data-stop aria-labelledby="made-title">
-          <div className="window-pin">
-            <div className="window-text">
-              <h2 id="made-title">The street is made of code.</h2>
-              <p className="window-hook">No 3D files, no photographs, no image generator. Every wall, book and tea glass is drawn by a program, built with Claude.</p>
-              <ul className="made-list">
-                <li><strong>{stats.points.toLocaleString('en-US')} points of light.</strong> A small path tracer, written for this site, worked out how lamps, sky and sunrise reach each one.</li>
-                <li><strong>Three versions thrown away.</strong> A koi pond, a cat’s room and a beach all worked. None of them said anything about the work.</li>
-                <li><strong>AI built the street, not the thinking.</strong> The research and design decisions in the projects came first, from me and my teams.</li>
-              </ul>
-              <button className="btn btn-primary" aria-pressed={points} onClick={() => setPoints(!points)}>{points ? 'Put the walls back' : 'Show the points of light'}</button>
-            </div>
-          </div>
         </section>
 
         <section className="hero contact" id="contact" data-stop aria-labelledby="contact-title">

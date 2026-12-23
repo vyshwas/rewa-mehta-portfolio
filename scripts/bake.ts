@@ -34,7 +34,6 @@ if (isMainThread) {
   const gz = gzipSync(out, { level: 9 });
   mkdirSync('public/street', { recursive: true });
   writeFileSync('public/street/light.bin', gz);
-  writeFileSync('src/street/stats.json', JSON.stringify({ points: n, lamps: s.lights.length, seconds: Math.round((performance.now() - t0) / 1000) }) + '\n');
   console.log(`light.bin ${(gz.length / 1024).toFixed(0)} KB in ${((performance.now() - t0) / 1000).toFixed(0)} s`);
 } else {
   const s = buildStreet(), N = workerData.samples as number;
